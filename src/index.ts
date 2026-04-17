@@ -34,7 +34,9 @@ export default class Toa extends Koa {
             this.CONFIG = Object.assign({}, this.CONFIG, options);
             this.name = this.CONFIG.name;
             this.env = this.CONFIG.env;
-            this.proxy = true;
+            // Do not unconditionally trust X-Forwarded-* headers: only enable
+            // proxy mode when the app operator opts in via config.
+            this.proxy = this.CONFIG.proxy === true;
             // 注册错误处理回调
             this.on('error', (e, ctx: Koa.Context) => {
                 ctx.logger && ctx.logger.error(e);

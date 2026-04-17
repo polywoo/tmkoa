@@ -13,7 +13,8 @@
         "sourceMap": true,
         "outDir": "./lib",
         "baseUrl": "./",
-        "incremental": true
+        "incremental": true,
+        "skipLibCheck": true
     },
     "exclude": ["node_moudules", "test/**/*"],
     "include": ["src/**/*"]
