@@ -15,18 +15,18 @@
         "prepublish": "npm run build"
     },
     "dependencies": {
-        "glob": "^7.1.4",
-        "koa": "^2.7.0",
-        "koa-bodyparser": "^4.2.1",
+        "glob": "^7.2.3",
+        "koa": "^2.16.4",
+        "koa-bodyparser": "^4.4.1",
         "koa-compose": "^4.1.0",
-        "koa-ejs": "^4.2.0",
+        "koa-ejs": "^4.3.0",
         "koa-helmet": "^4.2.0",
         "koa-logger": "^3.2.1",
         "koa-router": "^7.4.0",
         "koa-static": "^5.0.0",
-        "path-to-regexp": "^3.0.0",
+        "path-to-regexp": "^3.3.0",
         "reflect-metadata": "^0.1.13",
-        "typeorm": "^0.2.18"
+        "typeorm": "^0.2.45"
     },
     "devDependencies": {
         "@types/koa": "^2.0.49",

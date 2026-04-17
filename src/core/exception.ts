@@ -13,6 +13,14 @@ export function initHttpExceptionHanlder(toa: Toa) {
                     exceptionHandler || defaultHttpExceptionHander;
                 return exceptionHandler(e, ctx);
             } else {
+                // Emit the error so Koa's `error` listener can log it, but do
+                // not leak the error message or stack to the client — that can
+                // reveal internal paths, SQL fragments, or secrets embedded in
+                // error messages. Always respond with a generic payload and a
+                // 500 status so callers do not mistake the response for a
+                // success.
+                ctx.app.emit('error', e, ctx);
+                ctx.status = HttpStatus.INTERNAL_SERVER_ERROR;
                 ctx.body = {
                     code: HttpStatus.INTERNAL_SERVER_ERROR,
                     msg: 'Internal server error',
